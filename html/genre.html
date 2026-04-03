@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genre - Wear the Vibe</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="page-layout">
+
+<header class="navbar">
+  <div class="nav-content">
+
+    <h1 class="logo">
+      <a href="../index.html">Wear the Vibe</a>
+    </h1>
+
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+
+    <nav class="nav-menu">
+      <a href="pop.html">Pop</a>
+      <a href="genre.html?type=rnb" id="nav-rnb">R&B</a>
+      <a href="genre.html?type=hiphop" id="nav-hiphop">Hip Hop</a>
+    </nav>
+
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <div class="close-btn" id="close-menu">✕</div>
+
+  <a href="pop.html">Pop</a>
+  <a href="genre.html?type=rnb" class="nav-rnb">R&B</a>
+<a href="genre.html?type=hiphop" class="nav-hiphop">Hip Hop</a>
+</div>
+
+<section class="vibe-section">
+  <div class="vibe-container">
+
+    <div class="vibe-image">
+      <img id="genre-image">
+    </div>
+
+    <div class="vibe-content">
+
+      <div class="tabs">
+        <span class="tab" data-type="rnb">R&B</span>
+        <span class="tab" data-type="hiphop">HIP HOP</span>
+      </div>
+
+      <div class="song-list" id="song-list"></div>
+
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 Wear the Vibe</p>
+</footer>
+
+<script src="../js/genre.js"></script>
+<script src="../js/menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+$breakpoint-md: 768px;
+
+
+/// @example
+@mixin desktop {
+    @media (min-width: $breakpoint-md) {
+        @content;
+    }
+}
+
+
+@mixin nav-desktop {
+    @include desktop {
+        .menu-toggle {
+            display: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+
+            a {
+                color: white;
+                text-decoration: none;
+                transition: color 0.3s;
+
+                &:hover {
+                    color: $primary;
+                }
+            }
+        }
+    }
+}
+
+
+@mixin cards-desktop-grid {
+    @include desktop {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+
+@mixin page-layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/// ให้ vibe-section ขยายเต็มพื้นที่ที่เหลือ
+@mixin vibe-section-flex {
+    flex: 1;
+}
+
+
+/// @param {number} $padding-y   [100px] - padding บน/ล่าง
+/// @param {number} $padding-x   [20px]  - padding ซ้าย/ขวา
+/// @param {number} $margin-top  [80px]  - margin-top (เผื่อ fixed navbar)
+@mixin vibe-section($padding-y: 100px,
+    $padding-x: 20px,
+    $margin-top: 80px) {
+    flex: 1;
+    padding: $padding-y $padding-x;
+    margin-top: $margin-top;
+    display: flex;
+    justify-content: center;
+}
+
+
+
+/// @param {number} $gap-mobile   [30px]   - gap บน mobile
+/// @param {number} $gap-desktop  [80px]   - gap บน desktop
+/// @param {number} $max-desktop  [1100px] - max-width บน desktop
+@mixin vibe-container($gap-mobile: 30px,
+    $gap-desktop: 80px,
+    $max-desktop: 1100px) {
+    // --- Mobile ---
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: $gap-mobile;
+    width: 100%;
+
+    // --- Desktop ---
+    @include desktop {
+        flex-direction: row !important;
+        align-items: flex-start;
+        text-align: left;
+        max-width: $max-desktop;
+        margin: 0 auto;
+        gap: $gap-desktop;
+    }
+}
+
+
+
+/// Wrapper ของรูปภาพใน vibe section
+/// @param {number} $desktop-width [420px] - flex-basis บน desktop
+@mixin vibe-image-wrapper($desktop-width: 420px) {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+
+    @include desktop {
+        flex: 0 0 $desktop-width;
+        justify-content: flex-start;
+    }
+}
+
+/// @param {number} $w-mobile     [200px] - ขนาดบน mobile
+/// @param {number} $h-mobile     [200px]
+/// @param {number} $w-desktop    [420px] - ขนาดบน desktop
+/// @param {number} $h-desktop    [520px]
+/// @param {number} $border-radius [14px]
+@mixin vibe-image-img($w-mobile: 200px,
+    $h-mobile: 200px,
+    $w-desktop: 420px,
+    $h-desktop: 520px,
+    $border-radius: 14px) {
+    width: $w-mobile;
+    height: $h-mobile;
+    object-fit: cover;
+    border-radius: $border-radius;
+
+    @include desktop {
+        width: $w-desktop;
+        height: $h-desktop;
+    }
+}
+
+
+
+/// @param {number} $max-width-mobile [320px]
+@mixin vibe-content($max-width-mobile: 320px) {
+    width: 100%;
+    max-width: $max-width-mobile;
+
+    @include desktop {
+        flex: 1;
+        max-width: none;
+    }
+}
+
+
+
+/// @param {number} $gap          [20px]
+/// @param {number} $margin-bottom [20px]
+@mixin tabs($gap: 20px, $margin-bottom: 20px) {
+    display: flex;
+    justify-content: center;
+    gap: $gap;
+    margin-bottom: $margin-bottom;
+
+    @include desktop {
+        justify-content: flex-start;
+    }
+}
+
+
+/// @param {number} $font-size [16px]
+@mixin tab-item($font-size: 16px) {
+    font-size: $font-size;
+    opacity: 0.4;
+    cursor: pointer;
+}
+
+@mixin tab-active {
+    opacity: 1;
+    border-bottom: 2px solid #fff;
+}
+
+
+/// @param {number} $gap [16px]
+@mixin song-list($gap: 16px) {
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+}
+
+
+@mixin song-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 10px;
+}
+
+/// @param {number} $size-mobile  [20px]
+/// @param {number} $size-desktop [16px]
+@mixin song-title($size-mobile: 20px, $size-desktop: 16px) {
+    font-size: $size-mobile;
+    cursor: pointer;
+
+    @include desktop {
+        font-size: $size-desktop;
+    }
+}
+
+
+/// @param {number} $size-mobile  [15px]
+/// @param {number} $size-desktop [13px]
+/// @param {number} $opacity      [0.6]
+@mixin song-subtitle($size-mobile: 15px,
+    $size-desktop: 13px,
+    $opacity: 0.6) {
+    font-size: $size-mobile;
+    opacity: $opacity;
+
+
+    @include desktop {
+        font-size: $size-desktop;
+    }
+}
+
+
+/// @param {number} $padding   
+/// @param {color}  $bg        
+@mixin footer($padding: 20px, $bg: $primary) {
+    margin-top: auto;
+    width: 100%;
+    text-align: center;
+    padding: $padding;
+    background: $bg;
+}
